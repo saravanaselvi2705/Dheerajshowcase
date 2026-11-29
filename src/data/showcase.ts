@@ -15,52 +15,51 @@ export interface ShowcaseCut {
   title: string;
   client: string;
   category: string;
-  badgeLabel: string;
+  hudCategory: string;
   aspect: ShowcaseAspect;
+  aspectLabel: string;
   duration: string;
-  role: string;
   thumbnail: ImageMetadata;
   streamUrl: string;
   previewUrl: string;
 }
 
-export const SHOWCASE_META = {
-  brand: 'Dheeraj C',
-  statusBadge: 'Senior Video Editor & Delivery Lead · Kozhikode',
-  kicker: 'POST-PRODUCTION SCREENING DECK',
-  headline: 'HIGH-RETENTION VIDEO EDITING THAT COMMANDS ATTENTION AND DRIVES RESULTS',
-  subheadline:
-    'Commercials, high-impact social reels, motion graphics, and end-to-end delivery pipelines. Click any cut below to stream the preview.',
+export const SHOWCASE_CONTACT = {
+  editorName: 'DHEERAJ C',
+  availabilityLabel: 'AVAILABLE FOR COMMISSIONS',
   whatsappNumber: '919539794989',
   phoneDisplay: '+91 95397 94989',
+  phoneHref: 'tel:+919539794989',
   whatsappHref: 'https://wa.me/919539794989',
   email: 'dheerajcheeppilatt@gmail.com',
   emailHref: 'mailto:dheerajcheeppilatt@gmail.com',
-  portfolioUrl: 'https://dheerajcportfolio.vercel.app/',
-  portfolioLabel: 'dheerajcportfolio.vercel.app',
+  location: 'Kozhikode, Kerala, India',
+  driveFolderHref:
+    'https://drive.google.com/drive/folders/1lXGKB4gSheozYimxkuvLpFqqI8KhYoXS',
 } as const;
 
-export const SHOWCASE_SERVICES = [
-  { icon: '✂', label: 'Commercial Post-Production' },
-  { icon: '⚡', label: 'High-Retention Reels' },
-  { icon: '🎨', label: 'Color Grading & Sound Mix' },
+export const PROJECT_TYPE_OPTIONS = [
+  'Commercial Video Spot',
+  'Instagram / YouTube Reels',
+  'Documentary / Trailer',
+  'Full Delivery Pipeline',
 ] as const;
 
 function makeDrivePreviewUrl(driveFileId: string): string {
   return `https://drive.google.com/file/d/${driveFileId}/preview`;
 }
 
-export const SHOWCASE_CUTS: ShowcaseCut[] = [
+export const TABLET_SHOWCASE_CUTS: ShowcaseCut[] = [
   {
     id: 'wt-cinema-spot',
     driveFileId: '1QP2pzxXOpzSbSUuQau2OtFx9ca6vloGr',
     title: 'Wise Talkies — Cinema Theater Spot',
     client: 'Wise Talkies',
     category: 'Commercial',
-    badgeLabel: 'Commercial',
+    hudCategory: 'Commercial Cut',
     aspect: '16:9',
+    aspectLabel: '16:9',
     duration: '00:45',
-    role: 'Lead Editor · Motion & Sound Mix',
     thumbnail: wtTheaterAdThumb,
     streamUrl: '/videos/wt-cinema-spot.mp4',
     previewUrl: makeDrivePreviewUrl('1QP2pzxXOpzSbSUuQau2OtFx9ca6vloGr'),
@@ -71,27 +70,13 @@ export const SHOWCASE_CUTS: ShowcaseCut[] = [
     title: 'Wise Talkies — Casting Call',
     client: 'Wise Talkies',
     category: 'Reel',
-    badgeLabel: '9:16 Reel',
+    hudCategory: 'Reel · 9:16 Letterbox',
     aspect: '9:16',
+    aspectLabel: '9:16 / Letterbox',
     duration: '00:38',
-    role: 'Short-Form Edit · Kinetic Captions',
     thumbnail: wtCastingCallThumb,
     streamUrl: '/videos/wt-casting-call.mp4',
     previewUrl: makeDrivePreviewUrl('12jt5dyp38otUmAP2Voynj6DRXBaRAmip'),
-  },
-  {
-    id: 'christmas-festive-ad',
-    driveFileId: '16wijCM8qxOtGSkBejQe_Na9GEb1deV5G',
-    title: 'Christmas Campaign & Festive Ad',
-    client: 'Retail Campaign',
-    category: 'Commercial',
-    badgeLabel: 'Commercial',
-    aspect: '16:9',
-    duration: '00:20',
-    role: 'Motion Graphics · Color & Mix',
-    thumbnail: xmasProdReelsThumb,
-    streamUrl: '/videos/christmas-festive-ad.mp4',
-    previewUrl: makeDrivePreviewUrl('16wijCM8qxOtGSkBejQe_Na9GEb1deV5G'),
   },
   {
     id: 'adoor-masterclass-trailer',
@@ -99,13 +84,27 @@ export const SHOWCASE_CUTS: ShowcaseCut[] = [
     title: 'Masterclass Trailer — Adoor Gopalakrishnan',
     client: 'Wise Talkies',
     category: 'Documentary Trailer',
-    badgeLabel: 'Trailer',
+    hudCategory: 'Documentary Trailer',
     aspect: '16:9',
+    aspectLabel: '16:9',
     duration: '02:14',
-    role: 'Trailer Cut · Color Grade · QC',
     thumbnail: adoorTrailerThumb,
     streamUrl: '/videos/adoor-masterclass.mp4',
     previewUrl: makeDrivePreviewUrl('1--qsowMuLIFVx39LgHPiTXkjS_B_bcPj'),
+  },
+  {
+    id: 'christmas-festive-ad',
+    driveFileId: '16wijCM8qxOtGSkBejQe_Na9GEb1deV5G',
+    title: 'Christmas Campaign & Festive Ad',
+    client: 'Retail Campaign',
+    category: 'Commercial',
+    hudCategory: 'Commercial Cut',
+    aspect: '16:9',
+    aspectLabel: '16:9',
+    duration: '00:20',
+    thumbnail: xmasProdReelsThumb,
+    streamUrl: '/videos/christmas-festive-ad.mp4',
+    previewUrl: makeDrivePreviewUrl('16wijCM8qxOtGSkBejQe_Na9GEb1deV5G'),
   },
   {
     id: 'gopinath-masterclass-trailer',
@@ -113,10 +112,10 @@ export const SHOWCASE_CUTS: ShowcaseCut[] = [
     title: 'Masterclass Trailer — Gopinath Muthukad',
     client: 'Wise Talkies',
     category: 'Documentary Trailer',
-    badgeLabel: 'Trailer',
+    hudCategory: 'Documentary Trailer',
     aspect: '16:9',
+    aspectLabel: '16:9',
     duration: '01:52',
-    role: 'Senior Editor · Dialogue Sweetening',
     thumbnail: gopinathTrailerThumb,
     streamUrl: '/videos/gopinath-masterclass.mp4',
     previewUrl: makeDrivePreviewUrl('1VYmzIKjvEo4oCpS4XC_W3wVdGpv0LG3v'),
@@ -127,10 +126,10 @@ export const SHOWCASE_CUTS: ShowcaseCut[] = [
     title: 'Stalling Vehicle — Explainer Reel',
     client: 'Digital Campaign',
     category: 'Short-Form Reel',
-    badgeLabel: '9:16 Reel',
+    hudCategory: 'Short-Form Reel',
     aspect: '9:16',
+    aspectLabel: '9:16 / Letterbox',
     duration: '00:54',
-    role: 'Retention Edit · Audio & Pacing',
     thumbnail: stallingVehicleThumb,
     streamUrl: '/videos/stalling-vehicle-reel.mp4',
     previewUrl: makeDrivePreviewUrl('1IyTbHi9ojraw5m2LkNDj7M0o7OYWGa8j'),

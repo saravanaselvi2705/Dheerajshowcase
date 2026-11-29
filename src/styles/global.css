@@ -1,28 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #0c0d10;
-  --color-cinema-bg: #141517;
-  --color-cinema-surface: #15171c;
+  --color-obsidian-deep: #0b0c0e;
+  --color-obsidian-soft: #111317;
   --color-cinema-sage: #a5a79b;
   --color-cinema-burgundy: #590907;
   --color-cinema-burgundy-bright: #7d1110;
   --color-cinema-cream: #e8d2b5;
-  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Clash Display", "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
-    background-color: #0c0d10;
+    scroll-behavior: smooth;
+    background-color: #0b0c0e;
     color: #e8d2b5;
     font-family: var(--font-sans);
     color-scheme: dark;
   }
 
   body {
-    background-color: #0c0d10;
+    background-color: #0b0c0e;
     color: #e8d2b5;
     overflow-x: hidden;
   }
@@ -33,70 +33,80 @@
   }
 }
 
-/* Subtle film-grain SVG noise overlay */
-.cinema-grain {
+/* Subtle top-down ambient spotlight + fine grain */
+.showcase-grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  opacity: 0.04;
+  opacity: 0.035;
 }
 
-/* Subtle vertical studio texture echoing the reference backdrop */
-.cinema-ribbed {
-  background-image: repeating-linear-gradient(
-    90deg,
-    rgba(232, 210, 182, 0.018) 0px,
-    rgba(232, 210, 182, 0.018) 1px,
-    transparent 1px,
-    transparent 44px
-  );
+/* Studio editorial timeline grid + dot-matrix pattern */
+.hero-studio-grid {
+  background-image:
+    linear-gradient(to right, rgba(165, 167, 155, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(165, 167, 155, 0.055) 1px, transparent 1px),
+    linear-gradient(to right, rgba(125, 17, 16, 0.09) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px, 240px 240px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 28%, black 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 28%, black 35%, transparent 100%);
 }
 
-/* Ambient floating dust particles */
-@keyframes dust-float {
+.hero-dot-matrix {
+  background-image: radial-gradient(rgba(232, 210, 182, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 70% 55% at 50% 26%, black 15%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 26%, black 15%, transparent 85%);
+}
+
+/* Hand-swipe glide animation */
+@keyframes hand-swipe-glide {
   0%,
   100% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0.25;
+    transform: translateX(-4px) rotate(-6deg);
+    opacity: 0.75;
   }
   50% {
-    transform: translate3d(6px, -14px, 0);
-    opacity: 0.65;
+    transform: translateX(6px) rotate(6deg);
+    opacity: 1;
   }
 }
 
-.dust-particle {
-  animation: dust-float 7s ease-in-out infinite;
+.hand-swipe-icon {
+  animation: hand-swipe-glide 1.9s ease-in-out infinite;
 }
 
-/* Rolling 3D Cylindrical Concave Arc */
-.showcase-arc-stage {
-  perspective: 1400px;
-  perspective-origin: 50% 50%;
+/* Scroll cue chevron subtle pulse */
+@keyframes cue-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.scroll-cue-arrow {
+  animation: cue-bounce 1.8s ease-in-out infinite;
+}
+
+/* 3D Tablet Perspective Shell */
+.tablet-perspective {
+  perspective: 1200px;
+  perspective-origin: 50% 45%;
+}
+
+.tablet-chassis {
   transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.showcase-arc-card {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-  will-change: transform, opacity;
-  transition: border-color 200ms ease, box-shadow 220ms ease;
-}
-
-.showcase-arc-card:hover {
-  border-color: #7d1110;
-  box-shadow:
-    0 22px 54px rgba(0, 0, 0, 0.85),
-    0 0 28px rgba(125, 17, 16, 0.45);
-}
-
-/* Scrollbar utility for compact mobile pills */
-.filmstrip-scroll {
+/* Hide scrollbars on compact pill strip */
+.no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
-.filmstrip-scroll::-webkit-scrollbar {
+.no-scrollbar::-webkit-scrollbar {
   display: none;
 }
