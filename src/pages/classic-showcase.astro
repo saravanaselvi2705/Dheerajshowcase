@@ -1,0 +1,332 @@
+---
+import '../styles/global.css';
+import TabletSlider from '../components/TabletSlider.astro';
+import {
+  PROJECT_TYPE_OPTIONS,
+  SHOWCASE_CONTACT,
+} from '../data/showcase';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dheeraj C — Commercial Video Editing &amp; Digital Screening Deck</title>
+    <meta
+      name="description"
+      content="High-retention commercial video editing, viral short-form reels, and broadcast delivery cuts by Dheeraj C. Test-drive selected cuts inside the interactive 3D digital deck."
+    />
+    <meta name="theme-color" content="#0B0C0E" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0C0E'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%23590907' stroke-width='3'/%3E%3Ccircle cx='18' cy='18' r='4' fill='%23E8D2B5'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='21' fill='%23E8D2B5'%3EDC%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="min-h-screen bg-gradient-to-b from-[#0B0C0E] via-[#0F1014] to-[#111317] text-[#E8D2B5] antialiased relative">
+    <!-- Subtle Top-Down Warm Ambient Spotlight, Studio Grid Patterns & Film Grain -->
+    <div
+      class="pointer-events-none fixed inset-0 z-0"
+      style="background: radial-gradient(ellipse 75% 48% at 50% 0%, rgba(89, 9, 7, 0.34) 0%, rgba(232, 210, 182, 0.07) 36%, transparent 72%);"
+      aria-hidden="true"
+    ></div>
+    <div class="pointer-events-none fixed inset-0 z-0 hero-studio-grid" aria-hidden="true"></div>
+    <div class="pointer-events-none fixed inset-0 z-0 hero-dot-matrix" aria-hidden="true"></div>
+    <div class="pointer-events-none fixed inset-0 z-0 showcase-grain" aria-hidden="true"></div>
+
+    <!-- MINIMALIST TOP BAR -->
+    <header class="sticky top-0 z-40 border-b border-[#A5A79B]/14 bg-[#0B0C0E]/80 backdrop-blur-xl">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <!-- Left: Editor Name + Live HUD Dot -->
+        <a
+          href="#top"
+          class="flex items-center gap-3 min-w-0 group"
+          aria-label="Dheeraj C — Top"
+        >
+          <span class="font-display text-sm sm:text-base font-bold tracking-[0.14em] uppercase text-[#E8D2B5] group-hover:text-white transition-colors shrink-0">
+            {SHOWCASE_CONTACT.editorName}
+          </span>
+          <span
+            class="hidden sm:inline-flex items-center gap-2 rounded-full border border-[#A5A79B]/20 bg-[#111317] px-2.5 py-0.5 font-mono text-[10px] tracking-[0.16em] uppercase text-[#A5A79B]"
+          >
+            <span class="relative flex h-2 w-2" aria-hidden="true">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            <span>{SHOWCASE_CONTACT.availabilityLabel}</span>
+          </span>
+        </a>
+
+        <!-- Right: Quick WhatsApp CTA -->
+        <a
+          href={SHOWCASE_CONTACT.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-full bg-[#590907] hover:bg-[#7D1110] border border-[#E8D2B5]/25 px-4 py-1.5 text-xs font-semibold tracking-wide text-[#E8D2B5] shadow-[0_6px_20px_rgba(89,9,7,0.45)] transition-all hover:-translate-y-0.5 shrink-0"
+        >
+          <span>Quick WhatsApp</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="top" class="relative z-10">
+      <!-- SECTION 1: HERO SECTION -->
+      <section class="mx-auto max-w-5xl px-4 sm:px-6 pt-14 sm:pt-20 pb-6 sm:pb-10 text-center flex flex-col items-center">
+        <!-- Kicker / Pill Chip -->
+        <div class="inline-flex items-center gap-2 rounded-full border border-[#A5A79B]/25 bg-[#111317]/85 px-3.5 py-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#A5A79B] mb-6">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#7D1110]" aria-hidden="true"></span>
+          <span>COMMERCIAL EDITING &amp; CONTENT DELIVERY</span>
+        </div>
+
+        <!-- Catchy Hero Headline -->
+        <h1
+          class="font-display font-bold tracking-[-0.02em] leading-[1.07] text-[#E8D2B5] max-w-4xl"
+          style="font-size: clamp(2rem, 4.9vw, 4rem);"
+        >
+          High-retention video editing that commands attention and converts viewers into clients.
+        </h1>
+
+        <!-- Subheadline (2 lines max) -->
+        <p class="mt-5 max-w-2xl text-sm sm:text-base md:text-[17px] text-[#A5A79B] leading-relaxed">
+          Senior Video Editor with 7+ years delivering commercial spots, viral short-form reels, and broadcast cuts. Scroll down to test-drive selected cuts inside the digital deck.
+        </p>
+
+        <!-- Interactive Scroll Down Button -->
+        <a
+          href="#tablet-showcase"
+          id="hero-scroll-cue"
+          class="mt-8 sm:mt-10 inline-flex items-center gap-3 rounded-full bg-[#590907] hover:bg-[#7D1110] border border-[#E8D2B5]/25 px-6 py-3 text-xs sm:text-sm font-semibold tracking-wide text-[#E8D2B5] shadow-[0_14px_34px_rgba(89,9,7,0.5)] transition-all hover:-translate-y-0.5"
+        >
+          <span class="inline-flex items-start justify-center w-3.5 h-5 rounded-full border border-[#E8D2B5]/65 pt-1" aria-hidden="true">
+            <span class="scroll-cue-arrow w-0.5 h-1.5 rounded-full bg-[#E8D2B5]"></span>
+          </span>
+          <span>Scroll to Watch Works ↓</span>
+        </a>
+      </section>
+
+      <!-- SECTION 2: INTERACTIVE 3D TABLET MOCKUP SHOWCASE -->
+      <TabletSlider />
+
+      <!-- SECTION 3: CONTACT & WHATSAPP PROJECT INITIATOR -->
+      <section
+        id="contact"
+        aria-labelledby="contact-heading"
+        class="mx-auto max-w-4xl px-4 sm:px-6 pt-10 sm:pt-16 pb-14 sm:pb-20 scroll-mt-16"
+      >
+        <div class="rounded-3xl border border-[#A5A79B]/20 bg-[#111317]/85 backdrop-blur-xl p-6 sm:p-10 shadow-[0_28px_80px_rgba(0,0,0,0.72)]">
+          <div class="text-center max-w-xl mx-auto mb-8">
+            <span class="inline-block font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#A5A79B] mb-2">
+              START AN EDIT ORDER
+            </span>
+            <h2
+              id="contact-heading"
+              class="font-display font-bold text-2xl sm:text-4xl text-[#E8D2B5] tracking-[-0.015em]"
+            >
+              Let&apos;s build your next cut.
+            </h2>
+            <p class="mt-2.5 text-sm text-[#A5A79B]">
+              Send your raw footage link or project brief to get a turnaround timeline and quote.
+            </p>
+          </div>
+
+          <!-- Interactive WhatsApp Quick-Form -->
+          <form
+            id="whatsapp-initiator-form"
+            data-whatsapp-number={SHOWCASE_CONTACT.whatsappNumber}
+            class="space-y-4"
+          >
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  for="wa-client-name"
+                  class="block font-mono text-[11px] uppercase tracking-wider text-[#A5A79B] mb-1.5"
+                >
+                  Your Name / Brand *
+                </label>
+                <input
+                  id="wa-client-name"
+                  name="clientName"
+                  type="text"
+                  required
+                  placeholder="e.g. Arjun · Studio North"
+                  class="w-full rounded-xl border border-[#A5A79B]/25 bg-[#0B0C0E]/90 px-4 py-3 text-sm text-[#E8D2B5] placeholder:text-[#A5A79B]/45 focus:border-[#7D1110] focus:outline-none focus:ring-2 focus:ring-[#7D1110]/40 transition-colors"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="wa-project-type"
+                  class="block font-mono text-[11px] uppercase tracking-wider text-[#A5A79B] mb-1.5"
+                >
+                  Project Type *
+                </label>
+                <select
+                  id="wa-project-type"
+                  name="projectType"
+                  class="w-full rounded-xl border border-[#A5A79B]/25 bg-[#0B0C0E]/90 px-4 py-3 text-sm text-[#E8D2B5] focus:border-[#7D1110] focus:outline-none focus:ring-2 focus:ring-[#7D1110]/40 transition-colors"
+                >
+                  {
+                    PROJECT_TYPE_OPTIONS.map((opt) => (
+                      <option value={opt}>{opt}</option>
+                    ))
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="wa-footage-link"
+                class="block font-mono text-[11px] uppercase tracking-wider text-[#A5A79B] mb-1.5"
+              >
+                Raw Footage / Drive Link
+              </label>
+              <input
+                id="wa-footage-link"
+                name="footageLink"
+                type="url"
+                placeholder="https://drive.google.com/... (optional)"
+                class="w-full rounded-xl border border-[#A5A79B]/25 bg-[#0B0C0E]/90 px-4 py-3 text-sm text-[#E8D2B5] placeholder:text-[#A5A79B]/45 focus:border-[#7D1110] focus:outline-none focus:ring-2 focus:ring-[#7D1110]/40 transition-colors"
+              />
+            </div>
+
+            <div>
+              <label
+                for="wa-brief"
+                class="block font-mono text-[11px] uppercase tracking-wider text-[#A5A79B] mb-1.5"
+              >
+                Brief Note / Timeline *
+              </label>
+              <textarea
+                id="wa-brief"
+                name="brief"
+                rows="3"
+                required
+                placeholder="Share deliverables, aspect ratios (16:9 / 9:16), target turnaround, or reference cut..."
+                class="w-full rounded-xl border border-[#A5A79B]/25 bg-[#0B0C0E]/90 px-4 py-3 text-sm text-[#E8D2B5] placeholder:text-[#A5A79B]/45 focus:border-[#7D1110] focus:outline-none focus:ring-2 focus:ring-[#7D1110]/40 transition-colors resize-y"
+              ></textarea>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <button
+                type="submit"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#590907] hover:bg-[#7D1110] border border-[#E8D2B5]/25 px-7 py-3.5 text-sm font-semibold tracking-wide text-[#E8D2B5] shadow-[0_12px_30px_rgba(89,9,7,0.5)] transition-all hover:-translate-y-0.5 cursor-pointer"
+              >
+                <span>Send to WhatsApp</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+
+              <span class="font-mono text-[11px] uppercase tracking-wider text-[#A5A79B] text-center sm:text-right">
+                DIRECT STUDIO DISPATCH
+              </span>
+            </div>
+
+            <div
+              id="wa-form-status"
+              role="status"
+              aria-live="polite"
+              class="hidden rounded-xl border border-[#7D1110]/65 bg-[#0B0C0E] px-4 py-3 text-xs sm:text-sm text-[#E8D2B5]"
+            ></div>
+          </form>
+
+          <!-- Direct Fallback Badges -->
+          <div class="mt-8 pt-6 border-t border-[#A5A79B]/15 flex flex-wrap items-center justify-center gap-3 text-xs">
+            <a
+              href={SHOWCASE_CONTACT.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full border border-[#A5A79B]/22 hover:border-[#E8D2B5]/60 bg-[#0B0C0E]/80 px-4 py-2 font-mono text-[#E8D2B5] transition-colors"
+            >
+              <span class="h-1.5 w-1.5 rounded-full bg-[#7D1110]" aria-hidden="true"></span>
+              <span>{SHOWCASE_CONTACT.phoneDisplay}</span>
+            </a>
+
+            <a
+              href={SHOWCASE_CONTACT.emailHref}
+              class="inline-flex items-center gap-2 rounded-full border border-[#A5A79B]/22 hover:border-[#E8D2B5]/60 bg-[#0B0C0E]/80 px-4 py-2 text-[#A5A79B] hover:text-[#E8D2B5] transition-colors"
+            >
+              <span>{SHOWCASE_CONTACT.email}</span>
+            </a>
+
+            <span class="inline-flex items-center gap-2 rounded-full border border-[#A5A79B]/20 bg-[#0B0C0E]/60 px-4 py-2 text-[#A5A79B]">
+              <span>{SHOWCASE_CONTACT.location}</span>
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MINIMAL FOOTER -->
+    <footer class="relative z-10 border-t border-[#A5A79B]/14 bg-[#0B0C0E] py-6 px-4 text-center">
+      <p class="font-mono text-[11px] tracking-wider text-[#A5A79B]">
+        &copy; 2026 Dheeraj C &middot; Video Editing &amp; Content Delivery Lead
+      </p>
+    </footer>
+
+    <!-- Vanilla JS WhatsApp Generator & Smooth Scroll Cue -->
+    <script>
+      (() => {
+        const scrollCue = document.getElementById('hero-scroll-cue');
+        const tabletShowcase = document.getElementById('tablet-showcase');
+        scrollCue?.addEventListener('click', (e) => {
+          if (!tabletShowcase) return;
+          e.preventDefault();
+          tabletShowcase.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        const form = document.getElementById('whatsapp-initiator-form') as HTMLFormElement | null;
+        const statusEl = document.getElementById('wa-form-status');
+        if (!form || !statusEl) return;
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const data = new FormData(form);
+          const name = String(data.get('clientName') || '').trim();
+          const projectType = String(data.get('projectType') || 'Commercial Video Spot').trim();
+          const footageLink = String(data.get('footageLink') || '').trim();
+          const brief = String(data.get('brief') || '').trim();
+          const waNumber = form.dataset.whatsappNumber || '919539794989';
+
+          if (!name || !brief) {
+            statusEl.textContent = 'Please fill in Your Name / Brand and Brief Note / Timeline.';
+            statusEl.classList.remove('hidden');
+            return;
+          }
+
+          const lines = [
+            '*New Edit Order — Dheeraj C*',
+            `Name / Brand: ${name}`,
+            `Project Type: ${projectType}`,
+            ...(footageLink ? [`Raw Footage Link: ${footageLink}`] : []),
+            `Brief / Timeline: ${brief}`,
+          ];
+
+          const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+
+          statusEl.innerHTML = '';
+          const msgSpan = document.createElement('span');
+          msgSpan.textContent = 'Opening WhatsApp with your edit brief... ';
+          const anchor = document.createElement('a');
+          anchor.href = waUrl;
+          anchor.target = '_blank';
+          anchor.rel = 'noopener noreferrer';
+          anchor.className = 'underline text-[#E8D2B5] font-semibold';
+          anchor.textContent = 'Open WhatsApp now ↗';
+          statusEl.append(msgSpan, anchor);
+          statusEl.classList.remove('hidden');
+
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+      })();
+    </script>
+  </body>
+</html>

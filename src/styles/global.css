@@ -7,30 +7,55 @@
   --color-cinema-burgundy: #590907;
   --color-cinema-burgundy-bright: #7d1110;
   --color-cinema-cream: #e8d2b5;
-  --font-display: "Syne", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Libre Baskerville", Baskerville, "Baskerville Old Face", Georgia, serif;
+  --font-editorial: "Libre Baskerville", Baskerville, "Baskerville Old Face", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-page: #f4ede4;
+  --bg-page-end: #ebe0d0;
+  --text-primary: #0f1217;
+  --text-secondary: #1e232a;
+  --accent-sienna: #3c1518;
+  --accent-sienna-deep: #4d1a1f;
+  --accent-violet: #d94680;
+  --accent-orchid: #c026d3;
+  --studio-surface: #0d0f12;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #0b0c0e;
-    color: #e8d2b5;
+    background-color: #f4ede4;
+    color: #0f1217;
     font-family: var(--font-sans);
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
-    background-color: #0b0c0e;
-    color: #e8d2b5;
+    background: linear-gradient(180deg, #f4ede4 0%, #efe6da 58%, #e8ddd0 100%);
+    color: #0f1217;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: #590907;
-    color: #e8d2b5;
+    background-color: #3c1518;
+    color: #f4ede4;
   }
+}
+
+/* Warm ivory editorial grid for Dark Sienna / Violet canvas */
+.hero-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(60, 21, 24, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 35, 42, 0.04) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, black 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, black 35%, transparent 100%);
 }
 
 /* Subtle top-down ambient spotlight + fine grain */
@@ -89,16 +114,63 @@
   animation: cue-bounce 1.8s ease-in-out infinite;
 }
 
-/* 3D Tablet Perspective Shell */
+/* 3D Tablet Perspective Hardware Model */
 .tablet-perspective {
-  perspective: 1200px;
+  perspective: 1400px;
   perspective-origin: 50% 45%;
 }
 
 .tablet-chassis {
   transform-style: preserve-3d;
   will-change: transform;
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tablet-layer-front {
+  transform: translateZ(4px);
+  transform-style: preserve-3d;
+}
+
+.tablet-layer-chamfer {
+  transform: translateZ(-2px);
+}
+
+.tablet-layer-mid {
+  transform: translateZ(-8px);
+}
+
+.tablet-layer-back {
+  transform: translateZ(-14px);
+}
+
+/* 3D Rotunda Cylindrical Theater Stage (Studio Obsidian & Signal Amber) */
+.rotunda-perspective {
+  perspective: 980px;
+  perspective-origin: 50% 44%;
+}
+
+.rotunda-drum {
+  position: relative;
+}
+
+.rotunda-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  transition:
+    border-color 220ms ease,
+    box-shadow 260ms ease,
+    filter 260ms ease;
+}
+
+.rotunda-pulled-glow {
+  box-shadow:
+    0 0 0 1px rgba(245, 158, 11, 0.85),
+    0 0 28px rgba(245, 158, 11, 0.42),
+    0 0 72px rgba(245, 158, 11, 0.22),
+    0 28px 90px rgba(0, 0, 0, 0.95);
 }
 
 /* Hide scrollbars on compact pill strip */

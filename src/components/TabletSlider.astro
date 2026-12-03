@@ -16,11 +16,35 @@ const initialCut = cuts[0];
   class="relative z-10 mx-auto w-full max-w-6xl px-3 sm:px-6 py-10 sm:py-16 scroll-mt-16"
 >
   <!-- 3D Perspective Stage -->
-  <div class="tablet-perspective">
+  <div class="tablet-perspective relative pb-8 sm:pb-12">
+    <!-- Ambient Desk Shadow Behind 3D Tablet -->
+    <div
+      class="pointer-events-none absolute inset-x-10 bottom-1 h-14 rounded-full bg-radial from-[#7D1110]/35 via-black/80 to-transparent blur-2xl"
+      aria-hidden="true"
+    ></div>
+
     <div
       id="tablet-chassis"
-      class="tablet-chassis relative mx-auto w-full max-w-[1000px] rounded-[24px] sm:rounded-[34px] md:rounded-[40px] p-[10px] sm:p-[16px] md:p-[20px] border-2 border-[#7D1110]/75 ring-1 ring-[#E8D2B5]/20 bg-gradient-to-b from-[#23262E] via-[#15171C] to-[#0E1014] shadow-[0_0_0_1px_rgba(232,210,182,0.12),0_38px_100px_rgba(0,0,0,0.9),0_0_84px_rgba(125,17,16,0.34)]"
+      class="tablet-chassis relative mx-auto w-full max-w-[1000px]"
     >
+      <!-- 3D Extruded Rounded Chassis Layers (Clean stepped metallic depth on all corners) -->
+      <div
+        class="tablet-layer-back pointer-events-none absolute inset-0 rounded-[24px] sm:rounded-[34px] md:rounded-[40px] bg-[#07080A] border border-[#590907]/70 shadow-[0_32px_90px_rgba(0,0,0,0.95)]"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="tablet-layer-mid pointer-events-none absolute inset-0 rounded-[24px] sm:rounded-[34px] md:rounded-[40px] bg-[#13151B] border border-[#7D1110]/65"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="tablet-layer-chamfer pointer-events-none absolute inset-0 rounded-[24px] sm:rounded-[34px] md:rounded-[40px] bg-[#20242E] border border-[#A5A79B]/25"
+        aria-hidden="true"
+      ></div>
+
+      <!-- 3D Front Face (Bezel + Glass Screen) -->
+      <div
+        class="tablet-layer-front relative rounded-[24px] sm:rounded-[34px] md:rounded-[40px] p-[10px] sm:p-[16px] md:p-[20px] border-2 border-[#7D1110]/85 ring-1 ring-[#E8D2B5]/22 bg-gradient-to-b from-[#252831] via-[#16181E] to-[#0E1014] shadow-[0_0_0_1px_rgba(232,210,182,0.12),0_0_72px_rgba(125,17,16,0.34)]"
+      >
       <!-- Subtle Hardware Side Buttons (Desktop/Tablet visual detail) -->
       <span
         class="hidden sm:block absolute -top-[2px] right-16 w-12 h-[2px] rounded-t bg-[#A5A79B]/35"
@@ -72,6 +96,13 @@ const initialCut = cuts[0];
         id="tablet-screen"
         class="relative w-full aspect-[16/10] sm:aspect-video rounded-[14px] sm:rounded-[22px] border border-[#A5A79B]/15 bg-black overflow-hidden shadow-[inset_0_0_32px_rgba(0,0,0,0.9)] touch-pan-y select-none"
       >
+        <!-- Diagonal Glass Reflection Sheen -->
+        <div
+          class="pointer-events-none absolute inset-0 z-30"
+          style="background: linear-gradient(125deg, rgba(232, 210, 182, 0.055) 0%, transparent 36%, transparent 100%);"
+          aria-hidden="true"
+        ></div>
+
         <!-- Subtle Inner Glass Top Specular Highlight -->
         <div
           class="pointer-events-none absolute inset-x-0 top-0 h-px z-30 bg-gradient-to-r from-transparent via-[#E8D2B5]/25 to-transparent"
@@ -93,6 +124,7 @@ const initialCut = cuts[0];
                 data-hud-category={cut.hudCategory}
                 data-aspect={cut.aspect}
                 data-stream-url={cut.streamUrl}
+                data-drive-stream-url={cut.driveStreamUrl}
                 data-preview-url={cut.previewUrl}
                 aria-hidden={isActive ? 'false' : 'true'}
                 class:list={[
@@ -243,6 +275,7 @@ const initialCut = cuts[0];
           <span>Swipe Next →</span>
         </button>
       </div>
+      </div>
     </div>
   </div>
 
@@ -324,46 +357,70 @@ const initialCut = cuts[0];
       liveLed.classList.toggle('bg-[#A5A79B]/45', !playing);
     };
 
-    // 1. Scroll-Driven & Pointer Hover 3D Tablet Tilt
+    // 1. Unified 3D Model Tilt (Mobile + Desktop Web: Scroll Pitch, Ambient Float, Hover Parallax & Swipe Bank)
     let scrollTiltX = 0;
+    let scrollTiltY = 0;
     let hoverTiltX = 0;
     let hoverTiltY = 0;
+    let ambientTiltX = 0;
+    let ambientTiltY = 0;
+    let swipeBankY = 0;
+    let swipeSource: 'screen' | 'strip' | null = null;
 
     const applyTabletTransform = () => {
       if (prefersReducedMotion) {
         chassis.style.transform = 'none';
         return;
       }
-      const rx = scrollTiltX + hoverTiltX;
-      const ry = hoverTiltY;
+      const damp = isPlayingState ? 0.15 : 1;
+      const rx = (scrollTiltX + ambientTiltX) * damp + hoverTiltX;
+      const ry = (scrollTiltY + ambientTiltY) * damp + hoverTiltY + swipeBankY;
       chassis.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
     };
 
     const updateScrollTilt = () => {
-      if (prefersReducedMotion || window.innerWidth < 768) {
+      if (prefersReducedMotion) {
         scrollTiltX = 0;
+        scrollTiltY = 0;
         applyTabletTransform();
         return;
       }
+      const isMob = window.innerWidth < 768;
       const rect = showcaseSection.getBoundingClientRect();
       const viewCenter = window.innerHeight * 0.52;
       const elemCenter = rect.top + rect.height * 0.45;
-      const norm = Math.max(-1, Math.min(1, (elemCenter - viewCenter) / (window.innerHeight * 0.7)));
-      // Gently pitches back as you scroll down into it, flattening to 0deg at focal point
-      scrollTiltX = norm > 0 ? norm * 8 : norm * 2.5;
+      const norm = Math.max(-1, Math.min(1, (elemCenter - viewCenter) / (window.innerHeight * 0.65)));
+      // Active 3D pitch & subtle yaw on both mobile & desktop web
+      scrollTiltX = (norm > 0 ? norm * (isMob ? 10 : 12) + 3.5 : norm * 3 + 3.5);
+      scrollTiltY = norm * (isMob ? -3.5 : -4.5);
       applyTabletTransform();
     };
 
     window.addEventListener('scroll', updateScrollTilt, { passive: true });
     window.addEventListener('resize', updateScrollTilt, { passive: true });
 
+    // Subtle 60fps ambient 3D floating motion when idle (brings 3D tablet depth alive on mobile too)
+    if (!prefersReducedMotion) {
+      const tickAmbient3D = (now: number) => {
+        if (!isPlayingState && !swipeSource) {
+          const t = now * 0.0011;
+          const isMob = window.innerWidth < 768;
+          ambientTiltY = Math.sin(t) * (isMob ? 2.4 : 2.0);
+          ambientTiltX = Math.cos(t * 0.85) * (isMob ? 1.4 : 1.1);
+          applyTabletTransform();
+        }
+        window.requestAnimationFrame(tickAmbient3D);
+      };
+      window.requestAnimationFrame(tickAmbient3D);
+    }
+
     chassis.addEventListener('pointermove', (e) => {
       if (prefersReducedMotion || window.innerWidth < 1024 || e.pointerType !== 'mouse') return;
       const rect = chassis.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
       const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      hoverTiltY = nx * 2.2;
-      hoverTiltX = -ny * 1.4;
+      hoverTiltY = nx * 4.5;
+      hoverTiltX = -ny * 3.0;
       applyTabletTransform();
     });
 
@@ -438,8 +495,10 @@ const initialCut = cuts[0];
       slotEl.innerHTML = '';
 
       const streamUrl = slide.dataset.streamUrl || '';
+      const driveStreamUrl = slide.dataset.driveStreamUrl || '';
       const posterSrc = getSlidePosterSrc(slide);
       const isVertical = slide.dataset.aspect === '9:16';
+      let triedDriveStream = false;
 
       // Ambient blurred matte for 9:16 cuts inside the landscape tablet screen
       if (isVertical && posterSrc) {
@@ -597,6 +656,13 @@ const initialCut = cuts[0];
         timeEl.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
       });
       video.addEventListener('error', () => {
+        if (!triedDriveStream && driveStreamUrl) {
+          triedDriveStream = true;
+          video.src = driveStreamUrl;
+          video.load();
+          video.play().catch(() => {});
+          return;
+        }
         spinner.remove();
         mountDriveFallback(slide, slotEl);
       });
@@ -609,10 +675,18 @@ const initialCut = cuts[0];
       });
     };
 
-    // 4. Slide Switching with Crossfade & Auto-Cleanup
+    // 4. Slide Switching with Crossfade, 3D Bank & Auto-Cleanup
     const goToSlide = (nextIdx: number, autoPlayIfActive = false) => {
       const normalized = (nextIdx + slides.length) % slides.length;
       if (normalized === currentIndex) return;
+
+      const direction = nextIdx > currentIndex ? -1 : 1;
+      swipeBankY = direction * 6;
+      applyTabletTransform();
+      window.setTimeout(() => {
+        swipeBankY = 0;
+        applyTabletTransform();
+      }, 220);
 
       const wasPlaying = isPlayingState;
       stopActiveSlideVideo();
@@ -680,7 +754,6 @@ const initialCut = cuts[0];
 
     // Touch / Pointer Hand-Swipe inside Tablet Screen & Videos Tab Strip
     let swipeStartX = 0;
-    let swipeSource: 'screen' | 'strip' | null = null;
 
     const beginSwipe = (source: 'screen' | 'strip', e: PointerEvent) => {
       if ((e.target as HTMLElement).closest('input[type="range"], button:not([data-slide-play]):not([data-tablet-pill]), iframe')) {

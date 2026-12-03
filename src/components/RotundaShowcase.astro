@@ -1,0 +1,1049 @@
+---
+import { Image } from 'astro:assets';
+import { SHOWCASE_CONTACT, TABLET_SHOWCASE_CUTS, type ShowcaseCut } from '../data/showcase';
+
+interface Props {
+  cuts?: ShowcaseCut[];
+}
+
+const { cuts = TABLET_SHOWCASE_CUTS } = Astro.props;
+// 12 angular columns around the 360-deg concave well (30deg spacing) x 3 stacked tiers
+const columnCount = cuts.length * 2;
+const rows = [
+  { rowOffset: -1, cutShift: 2, label: 'Upper gallery tier' },
+  { rowOffset: 0, cutShift: 0, label: 'Main screening tier' },
+  { rowOffset: 1, cutShift: 4, label: 'Lower gallery tier' },
+];
+
+const tiles = rows.flatMap((row) =>
+  Array.from({ length: columnCount }, (_, colIdx) => {
+    const cutIdx = (colIdx + row.cutShift) % cuts.length;
+    return {
+      colIdx,
+      rowOffset: row.rowOffset,
+      cutIdx,
+      cut: cuts[cutIdx],
+    };
+  }),
+);
+
+const initialWhatsAppHref = `${SHOWCASE_CONTACT.whatsappHref}?text=${encodeURIComponent(
+  `Hi Dheeraj, I loved "${cuts[0].title}" in your Rotunda screening well and would like to book a similar edit.`,
+)}`;
+---
+
+<section
+  id="rotunda-showcase"
+  aria-label="3D Rotunda Video Showcase"
+  data-unique-count={cuts.length}
+  data-col-count={columnCount}
+  data-wa-base={SHOWCASE_CONTACT.whatsappHref}
+  class="relative z-20 mx-auto w-full max-w-[1160px] px-3 sm:px-6 flex flex-col justify-center"
+>
+  <!-- Prominent Animated Conic Gradient Border Wrapping Dark Sienna, Charcoal & Pale Red Violet Cinema Box -->
+  <div class="relative w-full p-[5px] sm:p-[6px] rounded-3xl overflow-hidden max-w-6xl mx-auto shadow-[0_0_32px_-6px_rgba(217,70,128,0.4),0_24px_70px_-15px_rgba(60,21,24,0.45)]">
+    <!-- Rotating Conic Gradient Mesh Layer -->
+    <div
+      class="pointer-events-none absolute inset-[-100%] animate-[spin_6s_linear_infinite] motion-reduce:animate-none bg-[conic-gradient(from_0deg,#3C1518_0deg,#D94680_75deg,#1E232A_160deg,#C026D3_245deg,#3C1518_360deg)]"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Inner Pitch Charcoal Black Cinema Box -->
+    <div class="relative bg-[#0D0F12] rounded-[19px] p-2.5 sm:p-3.5 md:p-4 overflow-hidden z-10 shadow-2xl">
+      <!-- Top Studio Header Bar Inside Dark Cinema Frame -->
+      <div class="flex items-center justify-between gap-3 px-1.5 sm:px-2 pb-2">
+        <div class="flex items-center gap-2 text-[#E2E8F0]">
+          <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D94680] opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gradient-to-tr from-[#D94680] to-[#F59E0B] shadow-[0_0_10px_rgba(217,70,128,0.85)]"></span>
+          </span>
+          <span class="font-display text-[13px] sm:text-[14px] font-bold tracking-wide text-[#E2E8F0]">
+            Dheeraj Studio
+          </span>
+        </div>
+
+        <div class="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.14em] text-[#94A3B8]">
+          <span>0{cuts.length} CUTS · <span class="text-[#E2E8F0]">DRAG OR SCROLL</span></span>
+        </div>
+      </div>
+
+      <!-- Scrolltide-Inspired Architectural Rotunda Theater Stage -->
+      <div
+        id="rotunda-viewport"
+        class="relative w-full h-[325px] sm:h-[375px] md:h-[410px] lg:h-[clamp(340px,45dvh,445px)] rounded-2xl border border-[#E2E8F0]/10 bg-[#0D0F12] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] overflow-hidden select-none"
+      >
+    <!-- Top Overhead Edge Shadow -->
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 h-16 z-20 bg-gradient-to-b from-[#050609]/85 to-transparent"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Left / Right Concave Wing Vignettes -->
+    <div
+      class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 z-20 bg-gradient-to-r from-[#050609] via-[#050609]/45 to-transparent"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 z-20 bg-gradient-to-l from-[#050609] via-[#050609]/45 to-transparent"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Warm Signal Amber Circular Gallery Floor Pool (Signature Rotunda Floor Light) -->
+    <div
+      class="pointer-events-none absolute inset-x-0 bottom-0 h-[31%] z-10"
+      style="background: radial-gradient(ellipse 64% 95% at 50% 96%, rgba(245, 158, 11, 0.44) 0%, rgba(217, 119, 6, 0.22) 38%, rgba(20, 23, 30, 0.72) 68%, #050609 100%);"
+      aria-hidden="true"
+    ></div>
+    <!-- Subtle Dark Plinth Horizon Separating Curved Screen Wall From Amber Floor -->
+    <div
+      class="pointer-events-none absolute inset-x-0 bottom-[22%] h-7 z-10 bg-gradient-to-b from-transparent via-[#050609]/90 to-transparent"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Interactive 3D Concave Cylindrical Screen Wall -->
+    <div
+      id="rotunda-stage"
+      class="rotunda-perspective relative z-10 w-full h-full cursor-grab active:cursor-grabbing touch-pan-y"
+      role="region"
+      aria-label="Interactive 3D cylindrical video rotunda"
+    >
+      {
+        tiles.map(({ colIdx, rowOffset, cutIdx, cut }) => {
+          const isVertical = cut.aspect === '9:16';
+          const isMainRow = rowOffset === 0;
+          const isInitialFocal = isMainRow && colIdx === 0;
+          return (
+            <article
+              data-rotunda-tile
+              data-col={colIdx}
+              data-row={rowOffset}
+              data-cut-index={cutIdx}
+              data-id={cut.id}
+              data-title={cut.title}
+              data-client={cut.client}
+              data-category={cut.hudCategory}
+              data-aspect={cut.aspect}
+              data-aspect-label={cut.aspectLabel}
+              data-duration={cut.duration}
+              data-stream-url={cut.streamUrl}
+              data-drive-stream-url={cut.driveStreamUrl}
+              data-preview-url={cut.previewUrl}
+              data-focal={isInitialFocal ? 'true' : 'false'}
+              tabindex={isMainRow ? '0' : '-1'}
+              role="button"
+              aria-label={`Screen ${cut.title} (${cut.duration})`}
+              class:list={[
+                'rotunda-card group/tile rounded-[5px] sm:rounded-[7px] bg-[#14171E] overflow-hidden text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]',
+                isInitialFocal
+                  ? 'border border-[#F59E0B]/85 shadow-[0_0_24px_rgba(245,158,11,0.22)]'
+                  : 'border border-[#94A3B8]/18 shadow-[0_12px_32px_rgba(0,0,0,0.75)]',
+              ]}
+            >
+              <div data-tile-visual class="relative w-full h-full bg-[#0D0F14]">
+                {isVertical && (
+                  <Image
+                    src={cut.thumbnail}
+                    alt=""
+                    widths={[320]}
+                    sizes="320px"
+                    format="webp"
+                    loading="eager"
+                    decoding="async"
+                    aria-hidden="true"
+                    class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-35 blur-lg scale-110"
+                  />
+                )}
+
+                <Image
+                  src={cut.thumbnail}
+                  alt={`${cut.title} — ${cut.hudCategory}`}
+                  widths={[360, 640]}
+                  sizes="(max-width: 640px) 46vw, 250px"
+                  format="webp"
+                  loading="eager"
+                  decoding="sync"
+                  draggable="false"
+                  class:list={[
+                    'relative z-10 w-full h-full transition-transform duration-500 group-hover/tile:scale-[1.04] pointer-events-none',
+                    isVertical ? 'object-contain' : 'object-cover',
+                  ]}
+                />
+
+                {/* Clean Hover Vignette + Center Pill (Scoped strictly per hovered tile) */}
+                <div
+                  class="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#050609]/70 via-transparent to-[#050609]/25 opacity-60 group-hover/tile:opacity-90 transition-opacity"
+                  aria-hidden="true"
+                ></div>
+
+                <div
+                  data-tile-pill
+                  class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center opacity-0 group-hover/tile:opacity-100 transition-opacity duration-200"
+                  aria-hidden="true"
+                >
+                  <span class="rounded-full bg-[#0B0C10]/85 border border-[#F59E0B]/60 px-2.5 py-1 font-mono text-[10px] text-[#F8FAFC] backdrop-blur-md shadow-lg truncate max-w-[85%]">
+                    {cut.client} · Play ▶
+                  </span>
+                </div>
+
+                {/* Tiny Corner Timecode (Highlighted in Amber on Center Card) */}
+                <span
+                  data-tile-timecode
+                  class:list={[
+                    'pointer-events-none absolute top-1.5 right-1.5 z-20 rounded px-1.5 py-0.5 font-mono text-[8px] sm:text-[9px] font-semibold tabular-nums transition-colors',
+                    isInitialFocal
+                      ? 'bg-[#F59E0B] text-[#0B0C10]'
+                      : 'bg-[#0B0C10]/70 text-[#94A3B8] opacity-0 group-hover/tile:opacity-100',
+                  ]}
+                >
+                  {cut.duration}
+                </span>
+              </div>
+
+              {/* Shown subtly when this screen is pulled off the wall into the active player */}
+              <div
+                data-tile-vacated
+                class="hidden absolute inset-0 z-30 bg-[#050609]/90 border border-[#F59E0B]/40 flex items-center justify-center"
+              >
+                <span class="rounded-full bg-[#14171E]/95 border border-[#94A3B8]/25 px-3 py-1 font-mono text-[10px] text-[#F8FAFC]">
+                  Hang it back
+                </span>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <!-- Wall Dimmer Backdrop When A Screen Is Pulled Forward -->
+    <div
+      id="rotunda-wall-dimmer"
+      class="hidden absolute inset-0 z-30 bg-[#050609]/68 backdrop-blur-[1.5px] transition-opacity cursor-pointer"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Director Silhouette Anchored on Warm Amber Floor (Matches Reference Focal Silhouette) -->
+    <div
+      class="pointer-events-none absolute bottom-0 left-[80%] sm:left-1/2 -translate-x-1/2 z-20 flex flex-col items-center"
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 80 120"
+        class="w-[40px] sm:w-[62px] md:w-[66px] h-auto drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]"
+      >
+        {/* Floor Cast Shadow */}
+        <ellipse cx="40" cy="116" rx="22" ry="4" fill="rgba(0, 0, 0, 0.58)" />
+        {/* Standing Coat Silhouette */}
+        <path
+          d="M40 13c4.2 0 7.4 3.4 7.4 7.8 0 2.7-1.2 5-3.1 6.4l1.1 2.2c5.8 2.1 9.8 6.4 10.8 13.4l3.3 25.5c.3 2.5-1.4 4.2-3.7 4.2h-2.5l1.6 15.8c.2 1.8-1.1 3.1-3.1 3.1h-4.9v21.2c0 1.4-1 2.4-2.4 2.4h-2.1c-1.4 0-2.4-1-2.4-2.4V91.4h-4v21.2c0 1.4-1 2.4-2.4 2.4h-2.1c-1.4 0-2.4-1-2.4-2.4V91.4h-4.9c-2 0-3.3-1.3-3.1-3.1l1.6-15.8h-2.5c-2.3 0-4-1.7-3.7-4.2l3.3-25.5c1-7 5-11.3 10.8-13.4l1.1-2.2c-1.9-1.4-3.1-3.7-3.1-6.4 0-4.4 3.2-7.8 7.4-7.8z"
+          fill="#07080B"
+        />
+      </svg>
+    </div>
+
+    <!-- Subtle Bottom-Left Scrim for Crisp Editorial HUD Legibility -->
+    <div
+      class="pointer-events-none absolute bottom-0 left-0 w-[72%] sm:w-[56%] h-[42%] z-20"
+      style="background: radial-gradient(ellipse at 12% 90%, rgba(5, 6, 9, 0.88) 0%, rgba(5, 6, 9, 0.45) 54%, transparent 82%);"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Bottom-Left Editorial Active Cut HUD (#94A3B8 / #E2E8F0 Inside Rotunda + Pale Red Violet Accents) -->
+    <div
+      id="rotunda-hud-panel"
+      class="pointer-events-none absolute bottom-3.5 left-4 sm:bottom-5 sm:left-6 z-30 max-w-[68%] sm:max-w-[540px]"
+    >
+      <div class="flex items-center gap-2 font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.12em] text-[#94A3B8]">
+        <span id="hud-index" class="text-[#D94680] font-semibold">01</span>
+        <span class="inline-block w-4 sm:w-5 h-px bg-[#94A3B8]/40" aria-hidden="true"></span>
+        <span>0{cuts.length}</span>
+        <span class="opacity-45">·</span>
+        <span id="hud-meta" class="text-[#E2E8F0]/85">{cuts[0].duration} · {cuts[0].aspect}</span>
+      </div>
+
+      <h2
+        id="hud-title"
+        class="mt-1 font-display font-bold text-[15.5px] sm:text-[21px] md:text-[23px] leading-[1.12] tracking-[-0.02em] text-[#E2E8F0] drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)] sm:truncate"
+      >
+        {cuts[0].title}
+      </h2>
+
+      <p id="hud-sub" class="mt-0.5 text-[11px] sm:text-[12.5px] text-[#94A3B8] truncate">
+        {cuts[0].client} · {cuts[0].hudCategory}
+      </p>
+
+      <div class="pointer-events-auto mt-2 flex items-center gap-3 text-[11px] sm:text-[12px] whitespace-nowrap">
+        <button
+          id="hud-play-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] text-[#D94680] hover:text-[#E2E8F0] transition-colors cursor-pointer whitespace-nowrap"
+        >
+          <span>Step inside</span>
+          <span aria-hidden="true">▶</span>
+        </button>
+
+        <span class="text-[#94A3B8]/35" aria-hidden="true">·</span>
+
+        <a
+          id="hud-book-link"
+          href={initialWhatsAppHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 font-medium text-[#E2E8F0]/80 hover:text-[#D94680] transition-colors text-[11px] sm:text-[12px] whitespace-nowrap"
+        >
+          <span>Book similar</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right-Edge Vertical Project Directory -->
+    <nav
+      aria-label="Screening directory"
+      class="hidden md:flex flex-col items-end gap-1.5 absolute right-4 sm:right-5 top-1/2 -translate-y-1/2 z-30 rounded-xl border border-[#94A3B8]/12 bg-[#050609]/65 backdrop-blur-md px-3 py-2.5"
+    >
+      {
+        cuts.map((cut, idx) => {
+          const shortLabels = [
+            'Cinema Spot',
+            'Casting Call',
+            'Adoor Trailer',
+            'Festive Spot',
+            'Gopinath Trailer',
+            'Vehicle Reel',
+          ];
+          const railLabel = shortLabels[idx] || cut.title;
+          return (
+            <button
+              type="button"
+              data-rotunda-rail
+              data-cut-index={idx}
+              class:list={[
+                'group/rail inline-flex items-center gap-1.5 text-[11px] leading-none transition-colors cursor-pointer',
+                idx === 0
+                  ? 'text-[#F8FAFC] font-medium'
+                  : 'text-[#94A3B8]/65 hover:text-[#F8FAFC]',
+              ]}
+            >
+              <span
+                data-rail-dot
+                class:list={[
+                  'h-1.5 w-1.5 rounded-full bg-[#F59E0B] transition-opacity shrink-0',
+                  idx === 0 ? 'opacity-100 shadow-[0_0_8px_#F59E0B]' : 'opacity-0',
+                ]}
+                aria-hidden="true"
+              />
+              <span>{railLabel}</span>
+            </button>
+          );
+        })
+      }
+    </nav>
+
+    <!-- Pulled-Forward Signal Amber Spotlight Player (Hidden Until Card Is Clicked) -->
+    <div
+      id="rotunda-pulled-overlay"
+      class="hidden absolute left-1/2 top-[39%] -translate-x-1/2 -translate-y-1/2 z-40 w-[min(90%,470px)] aspect-video rounded-xl border-2 border-[#F59E0B] rotunda-pulled-glow bg-black overflow-hidden"
+      role="dialog"
+      aria-modal="false"
+      aria-label="Active screening player"
+    >
+      <div class="pointer-events-none absolute top-2.5 left-3 right-12 z-30 flex items-center gap-2">
+        <span class="rounded-full bg-[#0B0C10]/85 border border-[#F59E0B]/45 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#F59E0B] backdrop-blur-md">
+          Now Screening
+        </span>
+        <span
+          id="pulled-title"
+          class="text-[11px] sm:text-xs font-medium text-[#F8FAFC] truncate drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)]"
+        ></span>
+      </div>
+
+      <button
+        id="pulled-close-btn"
+        type="button"
+        aria-label="Hang screen back on rotunda"
+        class="absolute top-2 right-2.5 z-40 inline-flex items-center gap-1 rounded-full bg-[#0B0C10]/85 hover:bg-[#F59E0B] text-[#F8FAFC] hover:text-[#0B0C10] border border-[#94A3B8]/30 px-2.5 py-1 font-mono text-[10px] cursor-pointer transition-colors"
+      >
+        <span>Hang back</span>
+        <span aria-hidden="true">✕</span>
+      </button>
+
+      <div id="pulled-video-mount" class="relative w-full h-full bg-black"></div>
+    </div>
+    </div>
+    </div>
+  </div>
+
+  <!-- Compact Cylinder Step Controls + Dot Indicators Below Animated Box (Light Canvas Tokens) -->
+  <div class="relative z-30 mx-auto mt-2.5 sm:mt-3 w-full max-w-xl px-2 flex items-center justify-between gap-3">
+    <button
+      id="rotunda-prev-btn"
+      type="button"
+      aria-label="Rotate rotunda left"
+      class="flex items-center justify-center w-8 h-8 rounded-full border border-[#3C1518]/25 bg-[#F4EDE4]/90 hover:border-[#D94680] hover:bg-[#3C1518] text-[#1E232A] hover:text-[#F4EDE4] shadow-sm transition-colors cursor-pointer shrink-0"
+    >
+      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+
+    <div class="flex flex-col items-center min-w-0 text-center">
+      <div class="flex items-center gap-1.5 mb-1" role="tablist" aria-label="Rotunda cut indicators">
+        {
+          cuts.map((cut, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-label={`Go to ${cut.title}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-rotunda-dot
+              data-cut-index={idx}
+              class:list={[
+                'h-1.5 rounded-full transition-all duration-200 cursor-pointer',
+                idx === 0
+                  ? 'w-6 bg-[#D94680]'
+                  : 'w-2 bg-[#3C1518]/25 hover:bg-[#D94680]/60',
+              ]}
+            />
+          ))
+        }
+      </div>
+
+      <p id="rotunda-active-caption" class="font-mono text-[10px] sm:text-[11px] text-[#1E232A] truncate max-w-full">
+        <span class="font-semibold text-[#3C1518]">01 / 0{cuts.length}</span>
+        <span class="mx-1.5 text-[#1E232A]/40">·</span>
+        <span class="font-semibold text-[#0F1217]">{cuts[0].title}</span>
+      </p>
+    </div>
+
+    <button
+      id="rotunda-next-btn"
+      type="button"
+      aria-label="Rotate rotunda right"
+      class="flex items-center justify-center w-8 h-8 rounded-full border border-[#3C1518]/25 bg-[#F4EDE4]/90 hover:border-[#D94680] hover:bg-[#3C1518] text-[#1E232A] hover:text-[#F4EDE4] shadow-sm transition-colors cursor-pointer shrink-0"
+    >
+      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+  </div>
+</section>
+
+<!-- Rotunda 3-Tier Concave Cylinder Math, Drag/Wheel Physics & Pulled-Forward Video Handler -->
+<script>
+  (() => {
+    const section = document.getElementById('rotunda-showcase');
+    const stage = document.getElementById('rotunda-stage');
+    const dimmer = document.getElementById('rotunda-wall-dimmer');
+    const pulledOverlay = document.getElementById('rotunda-pulled-overlay');
+    const pulledMount = document.getElementById('pulled-video-mount');
+    const pulledTitleEl = document.getElementById('pulled-title');
+    const pulledCloseBtn = document.getElementById('pulled-close-btn');
+
+    const hudIndexEl = document.getElementById('hud-index');
+    const hudMetaEl = document.getElementById('hud-meta');
+    const hudTitleEl = document.getElementById('hud-title');
+    const hudSubEl = document.getElementById('hud-sub');
+    const hudPlayBtn = document.getElementById('hud-play-btn');
+    const hudBookLink = document.getElementById('hud-book-link') as HTMLAnchorElement | null;
+
+    const captionEl = document.getElementById('rotunda-active-caption');
+    const prevBtn = document.getElementById('rotunda-prev-btn');
+    const nextBtn = document.getElementById('rotunda-next-btn');
+
+    if (!section || !stage) return;
+
+    const tiles = Array.from(stage.querySelectorAll<HTMLElement>('[data-rotunda-tile]'));
+    const dots = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-rotunda-dot]'));
+    const railBtns = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-rotunda-rail]'));
+    const uniqueCount = Number(section.dataset.uniqueCount || 6);
+    const colCount = Number(section.dataset.colCount || 12);
+    const waBase = section.dataset.waBase || 'https://wa.me/919539794989';
+    if (tiles.length === 0 || colCount === 0) return;
+
+    const stepDeg = 360 / colCount; // 30deg intervals around cylindrical well
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let currentAngle = 0;
+    let targetAngle = 0;
+    let velocityDeg = 0;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartAngle = 0;
+    let dragTravelPx = 0;
+    let lastMoveX = 0;
+    let lastMoveTime = performance.now();
+    let centeredCol = 0;
+
+    let activeVideoEl: HTMLVideoElement | null = null;
+    let activeIframeEl: HTMLIFrameElement | null = null;
+    let activeTileEl: HTMLElement | null = null;
+
+    const formatTime = (sec: number): string => {
+      if (!Number.isFinite(sec) || sec < 0) return '00:00';
+      const total = Math.floor(sec);
+      return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+    };
+
+    const normalizeSignedDeg = (deg: number): number => {
+      let a = ((deg % 360) + 360) % 360;
+      if (a > 180) a -= 360;
+      return a;
+    };
+
+    const getTilePosterSrc = (tile: HTMLElement): string => {
+      const imgs = tile.querySelectorAll<HTMLImageElement>('[data-tile-visual] img');
+      const mainImg = imgs[imgs.length - 1];
+      return mainImg ? mainImg.currentSrc || mainImg.src : '';
+    };
+
+    const stopActiveVideo = () => {
+      if (activeVideoEl) {
+        activeVideoEl.pause();
+        activeVideoEl.removeAttribute('src');
+        activeVideoEl.load();
+        activeVideoEl = null;
+      }
+      if (activeIframeEl) {
+        activeIframeEl.src = 'about:blank';
+        activeIframeEl = null;
+      }
+      if (activeTileEl) {
+        const vacated = activeTileEl.querySelector<HTMLElement>('[data-tile-vacated]');
+        if (vacated) vacated.classList.add('hidden');
+        activeTileEl = null;
+      }
+      if (pulledMount) pulledMount.innerHTML = '';
+      if (pulledOverlay) pulledOverlay.classList.add('hidden');
+      if (dimmer) dimmer.classList.add('hidden');
+      if (hudPlayBtn) {
+        hudPlayBtn.innerHTML = '<span>Step inside</span><span aria-hidden="true">▶</span>';
+      }
+    };
+
+    const mountDriveFallback = (tile: HTMLElement, mount: HTMLElement) => {
+      if (activeVideoEl) {
+        activeVideoEl.pause();
+        activeVideoEl.removeAttribute('src');
+        activeVideoEl.load();
+        activeVideoEl = null;
+      }
+      mount.innerHTML = '';
+      const iframe = document.createElement('iframe');
+      iframe.src = tile.dataset.previewUrl || '';
+      iframe.title = `${tile.dataset.title || 'Project'} video preview`;
+      iframe.className = 'w-full h-full border-0 bg-black';
+      iframe.allow = 'autoplay; fullscreen; encrypted-media';
+      iframe.allowFullscreen = true;
+      activeIframeEl = iframe;
+      mount.appendChild(iframe);
+    };
+
+    const mountPulledVideo = (tile: HTMLElement) => {
+      stopActiveVideo();
+      if (!pulledOverlay || !pulledMount || !dimmer) return;
+
+      activeTileEl = tile;
+      const vacated = tile.querySelector<HTMLElement>('[data-tile-vacated]');
+      if (vacated) vacated.classList.remove('hidden');
+
+      dimmer.classList.remove('hidden');
+      pulledOverlay.classList.remove('hidden');
+      if (pulledTitleEl) pulledTitleEl.textContent = tile.dataset.title || '';
+      if (hudPlayBtn) {
+        hudPlayBtn.innerHTML = '<span>Hang back</span><span aria-hidden="true">↺</span>';
+      }
+
+      pulledMount.innerHTML = '';
+      const streamUrl = tile.dataset.streamUrl || '';
+      const driveStreamUrl = tile.dataset.driveStreamUrl || '';
+      const posterSrc = getTilePosterSrc(tile);
+      const isVertical = tile.dataset.aspect === '9:16';
+      let triedDriveStream = false;
+
+      if (isVertical && posterSrc) {
+        const bgMatte = document.createElement('img');
+        bgMatte.src = posterSrc;
+        bgMatte.alt = '';
+        bgMatte.setAttribute('aria-hidden', 'true');
+        bgMatte.className =
+          'pointer-events-none absolute inset-0 w-full h-full object-cover opacity-25 blur-xl scale-110';
+        pulledMount.appendChild(bgMatte);
+      }
+
+      const spinner = document.createElement('div');
+      spinner.className =
+        'pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-black/45';
+      spinner.innerHTML =
+        '<div class="inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/70 bg-[#0B0C10]/90 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#F8FAFC]"><span class="h-2.5 w-2.5 rounded-full border-2 border-[#F59E0B] border-t-transparent animate-spin"></span><span>Loading Cut</span></div>';
+
+      const video = document.createElement('video');
+      video.className = 'relative z-10 w-full h-full object-contain bg-transparent cursor-pointer';
+      video.preload = 'auto';
+      video.autoplay = true;
+      video.playsInline = true;
+      if (posterSrc) video.poster = posterSrc;
+      video.src = streamUrl;
+      activeVideoEl = video;
+
+      // Bottom-Docked Amber Transport Bar
+      const controls = document.createElement('div');
+      controls.className =
+        'absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-black/95 via-black/75 to-transparent px-3 pt-6 pb-2 flex flex-col gap-1.5';
+
+      const scrubber = document.createElement('input');
+      scrubber.type = 'range';
+      scrubber.min = '0';
+      scrubber.max = '1000';
+      scrubber.value = '0';
+      scrubber.setAttribute('aria-label', 'Seek video timeline');
+      scrubber.className =
+        'w-full h-1.5 appearance-none rounded-full bg-[#94A3B8]/35 accent-[#F59E0B] cursor-pointer';
+
+      const row = document.createElement('div');
+      row.className = 'flex items-center justify-between gap-2 text-xs text-[#F8FAFC]';
+
+      const leftGroup = document.createElement('div');
+      leftGroup.className = 'flex items-center gap-2';
+
+      const playPauseBtn = document.createElement('button');
+      playPauseBtn.type = 'button';
+      playPauseBtn.setAttribute('aria-label', 'Play or pause');
+      playPauseBtn.className =
+        'flex items-center justify-center w-6 h-6 rounded-full bg-[#F59E0B] hover:bg-[#D97706] text-[#0B0C10] cursor-pointer shrink-0';
+
+      const syncPlayIcon = (playing: boolean) => {
+        playPauseBtn.innerHTML = playing
+          ? '<svg viewBox="0 0 24 24" class="w-3 h-3 fill-current"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'
+          : '<svg viewBox="0 0 24 24" class="w-3 h-3 ml-0.5 fill-current"><path d="M8 5.14v14l11-7-11-7z"/></svg>';
+      };
+      syncPlayIcon(true);
+
+      const timeEl = document.createElement('span');
+      timeEl.className = 'font-mono text-[10px] text-[#94A3B8] tabular-nums';
+      timeEl.textContent = `00:00 / ${tile.dataset.duration || '00:00'}`;
+
+      leftGroup.append(playPauseBtn, timeEl);
+
+      const rightGroup = document.createElement('div');
+      rightGroup.className = 'flex items-center gap-1';
+
+      const muteBtn = document.createElement('button');
+      muteBtn.type = 'button';
+      muteBtn.setAttribute('aria-label', 'Toggle mute');
+      muteBtn.className = 'p-1 text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer';
+      const syncMute = (muted: boolean) => {
+        muteBtn.innerHTML = muted
+          ? '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current"><path d="M16.5 12A4.5 4.5 0 0014 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 003.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>'
+          : '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
+      };
+      syncMute(false);
+
+      const fsBtn = document.createElement('button');
+      fsBtn.type = 'button';
+      fsBtn.setAttribute('aria-label', 'Fullscreen');
+      fsBtn.className = 'p-1 text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer';
+      fsBtn.innerHTML =
+        '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>';
+
+      rightGroup.append(muteBtn, fsBtn);
+      row.append(leftGroup, rightGroup);
+      controls.append(scrubber, row);
+
+      let seeking = false;
+      const togglePlay = () => {
+        if (video.paused || video.ended) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      };
+
+      video.addEventListener('click', (e) => {
+        e.stopPropagation();
+        togglePlay();
+      });
+      playPauseBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        togglePlay();
+      });
+      muteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        video.muted = !video.muted;
+        syncMute(video.muted);
+      });
+      fsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!document.fullscreenElement) {
+          pulledOverlay.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+      scrubber.addEventListener('click', (e) => e.stopPropagation());
+      scrubber.addEventListener('input', () => {
+        seeking = true;
+        if (Number.isFinite(video.duration) && video.duration > 0) {
+          const t = (Number(scrubber.value) / 1000) * video.duration;
+          timeEl.textContent = `${formatTime(t)} / ${formatTime(video.duration)}`;
+        }
+      });
+      scrubber.addEventListener('change', () => {
+        if (Number.isFinite(video.duration) && video.duration > 0) {
+          video.currentTime = (Number(scrubber.value) / 1000) * video.duration;
+        }
+        seeking = false;
+      });
+
+      video.addEventListener('play', () => syncPlayIcon(true));
+      video.addEventListener('pause', () => syncPlayIcon(false));
+      video.addEventListener('canplay', () => spinner.remove());
+      video.addEventListener('playing', () => spinner.remove());
+      video.addEventListener('loadedmetadata', () => {
+        if (Number.isFinite(video.duration)) {
+          timeEl.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+        }
+      });
+      video.addEventListener('timeupdate', () => {
+        if (seeking || !Number.isFinite(video.duration) || video.duration <= 0) return;
+        scrubber.value = String(Math.round((video.currentTime / video.duration) * 1000));
+        timeEl.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+      });
+      video.addEventListener('error', () => {
+        if (!triedDriveStream && driveStreamUrl) {
+          triedDriveStream = true;
+          video.src = driveStreamUrl;
+          video.load();
+          video.play().catch(() => {});
+          return;
+        }
+        spinner.remove();
+        mountDriveFallback(tile, pulledMount);
+      });
+
+      pulledMount.append(video, controls, spinner);
+      video.play().catch(() => {
+        spinner.remove();
+        syncPlayIcon(false);
+      });
+    };
+
+    const getFocalMainTile = (colIdx: number): HTMLElement | undefined =>
+      tiles.find((t) => Number(t.dataset.col) === colIdx && Number(t.dataset.row) === 0);
+
+    const updateActiveUI = (colIdx: number) => {
+      if (colIdx === centeredCol) return;
+      centeredCol = colIdx;
+      const focalTile = getFocalMainTile(colIdx);
+      if (!focalTile) return;
+      const cutIndex = Number(focalTile.dataset.cutIndex || 0);
+
+      // Update focal tile styling
+      tiles.forEach((tile) => {
+        const isFocal = Number(tile.dataset.col) === colIdx && Number(tile.dataset.row) === 0;
+        tile.dataset.focal = isFocal ? 'true' : 'false';
+        tile.classList.toggle('border-[#F59E0B]/85', isFocal);
+        tile.classList.toggle('shadow-[0_0_24px_rgba(245,158,11,0.22)]', isFocal);
+        tile.classList.toggle('border-[#94A3B8]/18', !isFocal);
+
+        const tc = tile.querySelector<HTMLElement>('[data-tile-timecode]');
+        if (tc) {
+          tc.classList.toggle('bg-[#F59E0B]', isFocal);
+          tc.classList.toggle('text-[#0B0C10]', isFocal);
+          tc.classList.toggle('opacity-100', isFocal);
+          tc.classList.toggle('bg-[#0B0C10]/70', !isFocal);
+          tc.classList.toggle('text-[#94A3B8]', !isFocal);
+          tc.classList.toggle('opacity-0', !isFocal);
+        }
+      });
+
+      // Sync Bottom-Left Editorial HUD
+      const numStr = String(cutIndex + 1).padStart(2, '0');
+      if (hudIndexEl) hudIndexEl.textContent = numStr;
+      if (hudMetaEl) {
+        hudMetaEl.textContent = `${focalTile.dataset.duration || ''} · ${focalTile.dataset.aspect || ''}`;
+      }
+      if (hudTitleEl) hudTitleEl.textContent = focalTile.dataset.title || '';
+      if (hudSubEl) {
+        hudSubEl.textContent = `${focalTile.dataset.client || ''} · ${focalTile.dataset.category || ''}`;
+      }
+      if (hudBookLink) {
+        hudBookLink.href = `${waBase}?text=${encodeURIComponent(
+          `Hi Dheeraj, I loved "${focalTile.dataset.title || ''}" in your Rotunda screening well and would like to book a similar edit.`,
+        )}`;
+      }
+
+      // Sync Bottom Navigation Dots & Caption (Light Editorial Outer Canvas Tokens)
+      dots.forEach((dot, idx) => {
+        const active = idx === cutIndex;
+        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+        dot.classList.toggle('w-6', active);
+        dot.classList.toggle('bg-[#D94680]', active);
+        dot.classList.toggle('w-2', !active);
+        dot.classList.toggle('bg-[#3C1518]/25', !active);
+      });
+
+      if (captionEl) {
+        captionEl.innerHTML = `<span class="font-semibold text-[#3C1518]">${numStr} / 0${uniqueCount}</span><span class="mx-1.5 text-[#1E232A]/40">·</span><span class="font-semibold text-[#0F1217]">${focalTile.dataset.title || ''}</span>`;
+      }
+
+      // Sync Right-Edge Directory Rail
+      railBtns.forEach((btn, idx) => {
+        const active = idx === cutIndex;
+        btn.classList.toggle('text-[#F8FAFC]', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('text-[#94A3B8]/55', !active);
+        const dot = btn.querySelector<HTMLElement>('[data-rail-dot]');
+        if (dot) {
+          dot.classList.toggle('opacity-100', active);
+          dot.classList.toggle('shadow-[0_0_8px_#F59E0B]', active);
+          dot.classList.toggle('opacity-0', !active);
+        }
+      });
+    };
+
+    // 3-Tier Concave Cylindrical Theater Render Loop
+    const renderCylinder = () => {
+      if (!isDragging) {
+        if (Math.abs(velocityDeg) > 0.05) {
+          targetAngle += velocityDeg;
+          velocityDeg *= 0.90;
+          if (Math.abs(velocityDeg) <= 0.12) {
+            velocityDeg = 0;
+            targetAngle = Math.round(targetAngle / stepDeg) * stepDeg;
+          }
+        }
+        const diff = targetAngle - currentAngle;
+        currentAngle += prefersReducedMotion ? diff : diff * 0.14;
+      }
+
+      const stageW = stage.clientWidth || window.innerWidth;
+      const stageH = stage.clientHeight || 420;
+      const isMob = stageW < 640;
+
+      // Size tiles dynamically so 3 curved gallery tiers + warm amber floor fit harmoniously
+      const gapX = isMob ? 6 : 9;
+      const gapY = isMob ? 6 : 8;
+      const maxTileH = (stageH * 0.72 - gapY * 2) / 3;
+      const rawTileW = isMob
+        ? Math.min(Math.max(stageW * 0.44, 142), 182)
+        : Math.min(Math.max(stageW * 0.21, 185), 248);
+      const tileW = Math.min(rawTileW, maxTileH * (16 / 9));
+      const tileH = tileW * (9 / 16);
+
+      // Concave amphitheater radius: cards sit cleanly edge-to-edge along inward arc
+      const radius = (tileW + gapX) / 0.48;
+      const wallCenterShiftY = isMob ? -14 : -18;
+
+      let closestCol = centeredCol;
+      let minAbsDeg = Infinity;
+
+      for (let c = 0; c < colCount; c++) {
+        const relDeg = normalizeSignedDeg(c * stepDeg - currentAngle);
+        const absDeg = Math.abs(relDeg);
+        if (absDeg < minAbsDeg) {
+          minAbsDeg = absDeg;
+          closestCol = c;
+        }
+      }
+
+      tiles.forEach((tile) => {
+        const col = Number(tile.dataset.col || 0);
+        const rOffset = Number(tile.dataset.row || 0);
+        const relDeg = normalizeSignedDeg(col * stepDeg - currentAngle);
+        const absDeg = Math.abs(relDeg);
+
+        tile.style.width = `${tileW.toFixed(1)}px`;
+        tile.style.height = `${tileH.toFixed(1)}px`;
+
+        if (absDeg > 94) {
+          tile.style.opacity = '0';
+          tile.style.pointerEvents = 'none';
+          tile.style.zIndex = '0';
+          tile.style.transform = `translate3d(-50%, -50%, -260px) scale(0.7)`;
+          return;
+        }
+
+        const rad = (relDeg * Math.PI) / 180;
+        const x = Math.sin(rad) * radius;
+        // Concave well curve: center sits back at z = -34px, side columns curve inward toward camera
+        const z = -34 + (1 - Math.cos(rad)) * radius * (isMob ? 0.68 : 0.84);
+        const y = wallCenterShiftY + rOffset * (tileH + gapY);
+        const rotateY = -relDeg * (isMob ? 0.72 : 0.84);
+        const rotateX = rOffset * -6.5;
+
+        const isMain = rOffset === 0;
+        const isFocal = isMain && col === closestCol;
+        const edgeFade = Math.max(0, Math.min(absDeg / 90, 1));
+        const rowDim = isMain ? 1 : 0.78;
+        const opacity = (1 - edgeFade * 0.42) * rowDim;
+
+        tile.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), ${z.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) rotateX(${rotateX.toFixed(2)}deg)`;
+        tile.style.opacity = opacity.toFixed(3);
+        tile.style.filter = isFocal ? 'brightness(1.06)' : `brightness(${(rowDim - edgeFade * 0.18).toFixed(2)})`;
+        tile.style.zIndex = String(Math.round(100 - absDeg + (isMain ? 12 : 0)));
+        tile.style.pointerEvents = 'auto';
+      });
+
+      updateActiveUI(closestCol);
+      window.requestAnimationFrame(renderCylinder);
+    };
+
+    const snapToNearest = () => {
+      targetAngle = Math.round(targetAngle / stepDeg) * stepDeg;
+    };
+
+    const rotateBySteps = (steps: number) => {
+      stopActiveVideo();
+      velocityDeg = 0;
+      targetAngle = Math.round(targetAngle / stepDeg) * stepDeg + steps * stepDeg;
+    };
+
+    const spinToCutIndex = (targetCutIdx: number) => {
+      stopActiveVideo();
+      let bestAngle = targetAngle;
+      let bestDist = Infinity;
+      tiles.forEach((tile) => {
+        if (Number(tile.dataset.row) !== 0) return;
+        if (Number(tile.dataset.cutIndex) !== targetCutIdx) return;
+        const col = Number(tile.dataset.col || 0);
+        const rel = normalizeSignedDeg(col * stepDeg - currentAngle);
+        if (Math.abs(rel) < bestDist) {
+          bestDist = Math.abs(rel);
+          bestAngle = currentAngle + rel;
+        }
+      });
+      velocityDeg = 0;
+      targetAngle = bestAngle;
+    };
+
+    // Drag / Scrub Interaction (Distinguishes drag from single-click)
+    stage.addEventListener('pointerdown', (e) => {
+      if ((e.target as HTMLElement).closest('input[type="range"], button, iframe, a')) return;
+      isDragging = true;
+      velocityDeg = 0;
+      dragStartX = e.clientX;
+      lastMoveX = e.clientX;
+      lastMoveTime = performance.now();
+      dragStartAngle = currentAngle;
+      dragTravelPx = 0;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const now = performance.now();
+      const dxTotal = e.clientX - dragStartX;
+      const dxStep = e.clientX - lastMoveX;
+      const dt = Math.max(now - lastMoveTime, 8);
+      dragTravelPx = Math.max(dragTravelPx, Math.abs(dxTotal));
+
+      const pxPerDeg = window.innerWidth < 640 ? 4.2 : 6.0;
+      currentAngle = dragStartAngle - dxTotal / pxPerDeg;
+      targetAngle = currentAngle;
+      velocityDeg = (-dxStep / pxPerDeg) * (16 / dt) * 0.72;
+
+      lastMoveX = e.clientX;
+      lastMoveTime = now;
+    });
+
+    const endDrag = () => {
+      if (!isDragging) return;
+      isDragging = false;
+      if (Math.abs(velocityDeg) < 0.25) {
+        snapToNearest();
+      }
+      window.setTimeout(() => {
+        dragTravelPx = 0;
+      }, 60);
+    };
+
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+
+    // Wheel Scrub
+    let wheelTimer: number | undefined;
+    stage.addEventListener(
+      'wheel',
+      (e) => {
+        if (activeTileEl) return;
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (!delta) return;
+        e.preventDefault();
+        velocityDeg = 0;
+        targetAngle += delta * 0.11;
+        window.clearTimeout(wheelTimer);
+        wheelTimer = window.setTimeout(snapToNearest, 140);
+      },
+      { passive: false },
+    );
+
+    // Single-Click Card Activation -> Lock Column to Center & Pull Screen Into Amber Spotlight Player
+    const activateTile = (tile: HTMLElement) => {
+      const col = Number(tile.dataset.col || 0);
+      const relDeg = normalizeSignedDeg(col * stepDeg - currentAngle);
+      velocityDeg = 0;
+      targetAngle = currentAngle + relDeg;
+      mountPulledVideo(tile);
+    };
+
+    tiles.forEach((tile) => {
+      tile.addEventListener('click', (e) => {
+        if (dragTravelPx > 8) {
+          e.preventDefault();
+          return;
+        }
+        activateTile(tile);
+      });
+
+      tile.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activateTile(tile);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          rotateBySteps(1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          rotateBySteps(-1);
+        } else if (e.key === 'Escape' && activeTileEl) {
+          e.preventDefault();
+          stopActiveVideo();
+        }
+      });
+    });
+
+    hudPlayBtn?.addEventListener('click', () => {
+      if (activeTileEl) {
+        stopActiveVideo();
+      } else {
+        const focal = getFocalMainTile(centeredCol) || tiles[0];
+        if (focal) activateTile(focal);
+      }
+    });
+
+    pulledCloseBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      stopActiveVideo();
+    });
+
+    dimmer?.addEventListener('click', () => stopActiveVideo());
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeTileEl) {
+        stopActiveVideo();
+      }
+    });
+
+    prevBtn?.addEventListener('click', () => rotateBySteps(-1));
+    nextBtn?.addEventListener('click', () => rotateBySteps(1));
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => spinToCutIndex(Number(dot.dataset.cutIndex || 0)));
+    });
+
+    railBtns.forEach((btn) => {
+      btn.addEventListener('click', () => spinToCutIndex(Number(btn.dataset.cutIndex || 0)));
+    });
+
+    window.requestAnimationFrame(renderCylinder);
+  })();
+</script>

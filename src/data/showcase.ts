@@ -21,6 +21,7 @@ export interface ShowcaseCut {
   duration: string;
   thumbnail: ImageMetadata;
   streamUrl: string;
+  driveStreamUrl: string;
   previewUrl: string;
 }
 
@@ -45,6 +46,10 @@ export const PROJECT_TYPE_OPTIONS = [
   'Full Delivery Pipeline',
 ] as const;
 
+function makeDriveStreamUrl(driveFileId: string): string {
+  return `https://drive.usercontent.google.com/download?id=${driveFileId}&export=download`;
+}
+
 function makeDrivePreviewUrl(driveFileId: string): string {
   return `https://drive.google.com/file/d/${driveFileId}/preview`;
 }
@@ -62,6 +67,7 @@ export const TABLET_SHOWCASE_CUTS: ShowcaseCut[] = [
     duration: '00:45',
     thumbnail: wtTheaterAdThumb,
     streamUrl: '/videos/wt-cinema-spot.mp4',
+    driveStreamUrl: makeDriveStreamUrl('1QP2pzxXOpzSbSUuQau2OtFx9ca6vloGr'),
     previewUrl: makeDrivePreviewUrl('1QP2pzxXOpzSbSUuQau2OtFx9ca6vloGr'),
   },
   {
@@ -76,6 +82,7 @@ export const TABLET_SHOWCASE_CUTS: ShowcaseCut[] = [
     duration: '00:38',
     thumbnail: wtCastingCallThumb,
     streamUrl: '/videos/wt-casting-call.mp4',
+    driveStreamUrl: makeDriveStreamUrl('12jt5dyp38otUmAP2Voynj6DRXBaRAmip'),
     previewUrl: makeDrivePreviewUrl('12jt5dyp38otUmAP2Voynj6DRXBaRAmip'),
   },
   {
@@ -90,6 +97,7 @@ export const TABLET_SHOWCASE_CUTS: ShowcaseCut[] = [
     duration: '02:14',
     thumbnail: adoorTrailerThumb,
     streamUrl: '/videos/adoor-masterclass.mp4',
+    driveStreamUrl: makeDriveStreamUrl('1--qsowMuLIFVx39LgHPiTXkjS_B_bcPj'),
     previewUrl: makeDrivePreviewUrl('1--qsowMuLIFVx39LgHPiTXkjS_B_bcPj'),
   },
   {
@@ -104,6 +112,7 @@ export const TABLET_SHOWCASE_CUTS: ShowcaseCut[] = [
     duration: '00:20',
     thumbnail: xmasProdReelsThumb,
     streamUrl: '/videos/christmas-festive-ad.mp4',
+    driveStreamUrl: makeDriveStreamUrl('16wijCM8qxOtGSkBejQe_Na9GEb1deV5G'),
     previewUrl: makeDrivePreviewUrl('16wijCM8qxOtGSkBejQe_Na9GEb1deV5G'),
   },
   {
@@ -118,6 +127,7 @@ export const TABLET_SHOWCASE_CUTS: ShowcaseCut[] = [
     duration: '01:52',
     thumbnail: gopinathTrailerThumb,
     streamUrl: '/videos/gopinath-masterclass.mp4',
+    driveStreamUrl: makeDriveStreamUrl('1VYmzIKjvEo4oCpS4XC_W3wVdGpv0LG3v'),
     previewUrl: makeDrivePreviewUrl('1VYmzIKjvEo4oCpS4XC_W3wVdGpv0LG3v'),
   },
   {
@@ -132,6 +142,7 @@ export const TABLET_SHOWCASE_CUTS: ShowcaseCut[] = [
     duration: '00:54',
     thumbnail: stallingVehicleThumb,
     streamUrl: '/videos/stalling-vehicle-reel.mp4',
+    driveStreamUrl: makeDriveStreamUrl('1IyTbHi9ojraw5m2LkNDj7M0o7OYWGa8j'),
     previewUrl: makeDrivePreviewUrl('1IyTbHi9ojraw5m2LkNDj7M0o7OYWGa8j'),
   },
 ];
